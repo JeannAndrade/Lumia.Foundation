@@ -165,6 +165,8 @@ A check chama `Database.CanConnectAsync`, usa o nome `banco-de-dados` e um timeo
 | `BaseRepository<T>` | Operações genéricas de consulta e alteração para entidades. |
 | `BaseRepositoryManager` | Persistência das alterações com `SaveAsync()`. |
 | `DbConnectionHelper` | Dados da conexão e versão do servidor para configurar o provedor. |
+| `DbConnectionSettings` | Record genérico com os dados e a versão do servidor para criar um `DbConnectionHelper`. |
+| `DbConnectionHelperFactory` | Cria um `DbConnectionHelper` a partir de `DbConnectionSettings`, sem depender de configurações específicas da aplicação. |
 | `ConfigureMySqlDbDatabase<T>()` | Registro do contexto usando o provedor MySQL. |
 | `ConfigureMariaDbDatabase<T>()` | Registro do contexto usando o provedor MariaDB. |
 | `ConfigurePostgreSqlDatabase<T>()` | Registro do contexto usando o provedor PostgreSQL. |
@@ -172,6 +174,10 @@ A check chama `Database.CanConnectAsync`, usa o nome `banco-de-dados` e um timeo
 | `AddDbContextHealthCheck<T>()` | Registro da check de banco no `IHealthChecksBuilder`. |
 
 ## Histórico de versões
+
+### 0.15.0
+
+- Adicionados `DbConnectionSettings` e `DbConnectionHelperFactory` para criar configurações de conexão de banco de forma genérica, sem acoplamento a uma aplicação específica.
 
 ### 0.14.0
 

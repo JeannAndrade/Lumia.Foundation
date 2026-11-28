@@ -16,6 +16,7 @@ dotnet add package Lumia.Foundation.Core
 * `UtcDateTimeProvider`: implementação baseada em `DateTime.UtcNow`.
 * `EnumExtensions.GetDescription()`: retorna o valor de `DescriptionAttribute` de um enum, quando existir.
 * `ParseHelper.ToIntOrDefault()`: converte uma string para `int` e retorna um valor padrão quando a conversão falha.
+* `ConfigurationHelper.GetRequired()`: obtém uma configuração obrigatória e lança uma exceção quando ela não está definida.
 * `DomainBaseException`: classe base para exceções específicas do domínio, sem dependência de HTTP.
 * `EntityInUseException`: exceção de domínio para quando uma ação é impedida por a entidade estar em uso/referenciada.
 * `CommandValidationException`: exceção lançada quando um comando falha nas validações.
@@ -29,9 +30,11 @@ dotnet add package Lumia.Foundation.Core
 * Adicionado `CommandValidator` para validação de comandos usando DataAnnotations.
 * Removida a dependência de conceitos HTTP das exceções de domínio.
 * Adicionada a classe utilitária `ParseHelper` para conversão segura de valores string para inteiros.
+* Adicionado `ConfigurationHelper` para centralizar a leitura e validação de configurações obrigatórias.
 
 ## Histórico de versões
 
+* 0.14.0 - Adicionado `ConfigurationHelper` para leitura e validação de configurações obrigatórias.
 * 0.13.1 - Atualizadas as dependências de desenvolvimento e testes.
 * 0.13.0 - Adicionado `PagedList<T>`, resultado paginado de consultas.
 * 0.12.0 - Adicionada a exceção `EntityInUseException`, para regras de domínio que impedem uma ação porque a entidade está referenciada por outra.
