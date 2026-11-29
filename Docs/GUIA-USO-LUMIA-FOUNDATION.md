@@ -41,7 +41,7 @@ Vocabulário do domínio do Vault usado nos exemplos:
 | `Lumia.Foundation.Auth` | ASP.NET Core Identity, usuários, JWT e refresh token. |
 | `Lumia.Foundation.Http.Client` | Consumo tipado de APIs, tratamento de erros e refresh automático de JWT. |
 | `Lumia.Foundation.AspNetCore.Web` | Aplicações MVC/Razor que consomem uma API, autenticação de cliente e paginação por tag helper. |
-| `Lumia.Foundation.AspNetCore` | **Legado**. Para projetos novos, prefira os pacotes `.Api` e `.Web`. |
+| `Lumia.Foundation.AspNetCore` | Código compartilhado entre `.Api` e `.Web`, incluindo o contrato único de health checks. |
 
 Os pacotes podem ser instalados isoladamente. Uma API normalmente começa com `Core`, `Abstractions`, `Logger`, `EFRepository` e `AspNetCore.Api`; acrescente `Auth` se houver usuários e JWT. Um cliente web normalmente acrescenta `Http.Client` e, se for MVC/Razor, `AspNetCore.Web`.
 
@@ -69,7 +69,7 @@ dotnet add package Lumia.Foundation.EFRepository
 dotnet add package Lumia.Foundation.AspNetCore.Api
 ```
 
-Adicione `Lumia.Foundation.Auth` para autenticação ou `Lumia.Foundation.Http.Client`/`Lumia.Foundation.AspNetCore.Web` para um consumidor de API. Evite usar o pacote `Lumia.Foundation.AspNetCore` em código novo, pois ele foi substituído pelos pacotes especializados.
+Adicione `Lumia.Foundation.Auth` para autenticação ou `Lumia.Foundation.Http.Client`/`Lumia.Foundation.AspNetCore.Web` para um consumidor de API. O pacote `Lumia.Foundation.AspNetCore` contém o código compartilhado usado por `.Api` e `.Web`.
 
 Uma organização inicial possível (projeto único) é:
 

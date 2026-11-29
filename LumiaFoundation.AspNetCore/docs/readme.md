@@ -1,6 +1,6 @@
 # Lumia.Foundation.AspNetCore
 
-Biblioteca com classes utilitárias para aplicações ASP.NET Core, incluindo tratamento global de exceções, filtros de ação, registro automático de serviços e documentação com OpenAPI e Scalar.
+Pacote de código ASP.NET Core compartilhado entre `Lumia.Foundation.AspNetCore.Api` e `Lumia.Foundation.AspNetCore.Web`. A regra é incluir aqui somente código usado pelos dois pacotes; funcionalidades específicas permanecem no pacote especializado.
 
 ## Instalação
 
@@ -10,7 +10,22 @@ Instale o pacote no projeto ASP.NET Core:
 dotnet add package Lumia.Foundation.AspNetCore
 ```
 
-O pacote depende de `Lumia.Foundation.Core` e `Lumia.Foundation.Logger`, e utiliza ASP.NET Core 10 com Microsoft.AspNetCore.OpenApi e Scalar.AspNetCore.
+O pacote usa apenas o framework compartilhado `Microsoft.AspNetCore.App` e não adiciona dependências de pacote.
+
+## Health checks
+
+O pacote fornece `LumiaHealthCheckPaths`, `LumiaHealthCheckTags` e `MapLumiaHealthChecks`. O endpoint `/health/live` não executa verificações; `/health/ready` executa somente verificações com a tag `LumiaHealthCheckTags.Ready`. As respostas são texto puro (`Healthy`, `Degraded` ou `Unhealthy`), com `503` apenas para `Unhealthy`, e ambas as rotas são anônimas.
+
+```csharp
+using LumiaFoundation.AspNetCore.Commons.Extensions;
+using LumiaFoundation.AspNetCore.HealthChecks;
+
+builder.Services.AddHealthChecks();
+var app = builder.Build();
+app.MapLumiaHealthChecks();
+```
+
+Cada host registra suas próprias verificações, por exemplo `AddCheck("banco", tags: [LumiaHealthCheckTags.Ready])`.
 
 ## Registro automático de serviços
 
@@ -109,33 +124,6 @@ public class OrdersController : BaseApiController
 ```
 
 O mapeamento padrão retorna HTTP 404 para `EntityNotFoundException`, HTTP 422 para `CommandValidationException` e HTTP 500 para outras exceções de domínio ou exceções não tratadas. Exceções que já são `HttpBaseException` são preservadas.
-
-## Health checks
-
-`MapLumiaHealthChecks` mapeia dois endpoints anônimos que respondem apenas o status em texto puro (`Healthy`, `Degraded` ou `Unhealthy`):
-
-| Rota | Finalidade | Executa checks? |
-| :--- | :--- | :--- |
-| `/health/live` | Liveness: o processo está de pé e respondendo. | Não |
-| `/health/ready` | Readiness: a aplicação está apta a receber requisições. | Somente as com a tag `LumiaHealthCheckTags.Ready` |
-
-Status HTTP: `200` para `Healthy` e `Degraded`; `503` para `Unhealthy`.
-
-```csharp
-using LumiaFoundation.AspNetCore.Commons.Extensions;
-using LumiaFoundation.AspNetCore.HealthChecks;
-using LumiaFoundation.EFRepository.Extensions;
-
-builder.Services.AddHealthChecks()
- .AddDbContextHealthCheck<AppDbContext>(tags: [LumiaHealthCheckTags.Ready]);
-
-var app = builder.Build();
-app.MapLumiaHealthChecks();
-```
-
-> Uma check registrada **sem** a tag `Ready` não participa do readiness. Se nenhuma check tiver a tag, `/health/ready` responde `Healthy` sempre.
->
-> Os endpoints são anônimos e não devem ser publicados fora da rede interna sem necessidade.
 
 ## Filtros de ação
 

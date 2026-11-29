@@ -1,5 +1,7 @@
 <Solution>
   <Project Path="LumiaFoundation.Abstractions/LumiaFoundation.Abstractions.csproj" />
+  <Project Path="LumiaFoundation.AspNetCore.Test/LumiaFoundation.AspNetCore.Test.csproj" />
+  <Project Path="LumiaFoundation.AspNetCore/LumiaFoundation.AspNetCore.csproj" />
   <Project Path="LumiaFoundation.AspNetCore.Api.Test/LumiaFoundation.AspNetCore.Api.Test.csproj" />
   <Project Path="LumiaFoundation.AspNetCore.Api/LumiaFoundation.AspNetCore.Api.csproj" />
   <Project Path="LumiaFoundation.AspNetCore.Web.Test/LumiaFoundation.AspNetCore.Web.Test.csproj" />

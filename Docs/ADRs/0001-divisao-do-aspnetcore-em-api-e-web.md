@@ -1,6 +1,6 @@
 # ADR 0001: Divisão de `Lumia.Foundation.AspNetCore` em `.Api` e `.Web`
 
-- Status: Aceita (2026-11-12). Versão inicial implementada em `0.32.0`; o pacote legado permanece disponível como obsoleto.
+- Status: Aceita (2026-11-12), parcialmente substituída pelo ADR 0002 nos itens 2 e 6. O pacote compartilhado foi reativado na versão 0.33.0.
 
 ## Contexto
 

@@ -30,6 +30,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\LumiaFoundation.AspNetCore\LumiaFoundation.AspNetCore.csproj" />
     <ProjectReference Include="..\LumiaFoundation.Http.Client\LumiaFoundation.Http.Client.csproj" />
+    <ProjectReference Include="..\LumiaFoundation.Logger\LumiaFoundation.Logger.csproj" />
   </ItemGroup>
 
 </Project>

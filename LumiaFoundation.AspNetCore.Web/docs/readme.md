@@ -2,6 +2,8 @@
 
 Biblioteca com utilitários para aplicações web ASP.NET Core, incluindo autenticação de cliente, sessão e paginação via tag helper.
 
+Desde a versão 0.33.0, o pacote depende de `Lumia.Foundation.AspNetCore`, que fornece o contrato compartilhado de health checks. Para consultar a saúde de outro serviço, use `LumiaFoundation.AspNetCore.HealthChecks.LumiaHealthCheckPaths`.
+
 ## Instalação
 
 ```bash

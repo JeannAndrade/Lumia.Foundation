@@ -12,9 +12,9 @@ Cada pacote é publicado individualmente no NuGet e pode ser usado isoladamente 
 | `Lumia.Foundation.Abstractions` | Contratos compartilhados `ErrorDetails` e `PagedResponse<T>` para respostas padronizadas de erro e paginação. | 0.2.0 | [readme](LumiaFoundation.Abstractions/docs/readme.md) |
 | `Lumia.Foundation.Logger` | Interface de logging (`ILoggerManager`) baseada em NLog, registro via injeção de dependência e renderizadores de `TraceId` e `OwnerId`. | 0.6.0 | [readme](LumiaFoundation.Logger/docs/readme.md) |
 | `Lumia.Foundation.EFRepository` | Contexto e repositórios genéricos, configuração para MySQL/MariaDB/PostgreSQL, health checks do banco e persistência com `CancellationToken`. | 0.14.0 | [readme](LumiaFoundation.EFRepository/docs/readme.md) |
-| `Lumia.Foundation.AspNetCore.Api` | Filtros de ação, `BaseApiController`, handlers de exceção, health checks e OpenAPI/Scalar para APIs REST. | 0.32.0 | [readme](LumiaFoundation.AspNetCore.Api/docs/readme.md) |
-| `Lumia.Foundation.AspNetCore.Web` | Autenticação de cliente, paginação com tag helper e serviços de sign-in/registration para aplicações web. | 0.32.0 | [readme](LumiaFoundation.AspNetCore.Web/docs/readme.md) |
-| `Lumia.Foundation.AspNetCore` | Pacote legado; marcado como obsoleto em favor de `.Api` e `.Web`. | 0.31.0 | [readme](LumiaFoundation.AspNetCore/docs/readme.md) |
+| `Lumia.Foundation.AspNetCore.Api` | Filtros de ação, `BaseApiController`, handlers de exceção e OpenAPI/Scalar para APIs REST. Usa o contrato compartilhado de health checks. | 0.33.0 | [readme](LumiaFoundation.AspNetCore.Api/docs/readme.md) |
+| `Lumia.Foundation.AspNetCore.Web` | Autenticação de cliente, paginação com tag helper e serviços de sign-in/registration para aplicações web. Usa o contrato compartilhado de health checks. | 0.33.0 | [readme](LumiaFoundation.AspNetCore.Web/docs/readme.md) |
+| `Lumia.Foundation.AspNetCore` | Código ASP.NET Core compartilhado entre `Api` e `Web`, incluindo o contrato único de health checks. | 0.33.0 | [readme](LumiaFoundation.AspNetCore/docs/readme.md) |
 | `Lumia.Foundation.Auth` | ASP.NET Core Identity, geração e validação de JWT, autenticação e renovação de tokens com refresh token. | 0.3.0 | [readme](LumiaFoundation.Auth/docs/readme.md) |
 | `Lumia.Foundation.Http.Client` | Cliente HTTP tipado com `HttpClientFactory`, desserialização JSON, erros como `ApiException` e refresh automático de JWT após HTTP 401. | 0.5.1 | [readme](LumiaFoundation.Http.Client/docs/readme.md) |
 
@@ -50,7 +50,7 @@ graph TD
     EFRepository[Lumia.Foundation.EFRepository]
     Api[Lumia.Foundation.AspNetCore.Api]
     Web[Lumia.Foundation.AspNetCore.Web]
-    Legacy[Lumia.Foundation.AspNetCore]
+    AspNetCore[Lumia.Foundation.AspNetCore]
     Auth[Lumia.Foundation.Auth]
     HttpClient[Lumia.Foundation.Http.Client]
 
@@ -60,8 +60,8 @@ graph TD
     Api --> Abstractions
     Web --> HttpClient
     Web --> Logger
-    Legacy -. obsoleto .-> Api
-    Legacy -. obsoleto .-> Web
+    Api --> AspNetCore
+    Web --> AspNetCore
     Auth --> Logger
     HttpClient --> Abstractions
 ```
@@ -75,7 +75,7 @@ LumiaFoundation.Core/           Abstrações de domínio e utilitários
 LumiaFoundation.Abstractions/   Modelo de erro compartilhado
 LumiaFoundation.Logger/         Logging estruturado (NLog)
 LumiaFoundation.EFRepository/   Repositório genérico sobre EF Core
-LumiaFoundation.AspNetCore/     Pacote legado (obsoleto)
+LumiaFoundation.AspNetCore/     Código ASP.NET Core compartilhado e health checks
 LumiaFoundation.AspNetCore.Api/ ASP.NET Core API utilities
 LumiaFoundation.AspNetCore.Web/ ASP.NET Core web utilities
 LumiaFoundation.Auth/           Identity + JWT

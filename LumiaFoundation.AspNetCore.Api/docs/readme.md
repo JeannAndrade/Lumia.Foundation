@@ -20,8 +20,15 @@ builder.Services.AddExceptionHandlers();
 
 ## Endpoints de health checks
 
+O contrato vive no pacote compartilhado `Lumia.Foundation.AspNetCore`.
+
+Na versão 0.33.0, troque `LumiaFoundation.AspNetCore.Api.HealthChecks` por
+`LumiaFoundation.AspNetCore.HealthChecks` e acrescente o namespace de extensões compartilhadas:
+
 ```csharp
 using LumiaFoundation.AspNetCore.Api.Commons.Extensions;
+using LumiaFoundation.AspNetCore.Commons.Extensions;
+using LumiaFoundation.AspNetCore.HealthChecks;
 
 var app = builder.Build();
 app.MapLumiaHealthChecks();

@@ -1,9 +1,9 @@
-using LumiaFoundation.AspNetCore.Api.HealthChecks;
+using LumiaFoundation.AspNetCore.HealthChecks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Routing;
 
-namespace LumiaFoundation.AspNetCore.Api.Commons.Extensions;
+namespace LumiaFoundation.AspNetCore.Commons.Extensions;
 
 public static class HealthCheckEndpointExtensions
 {
@@ -17,20 +17,15 @@ public static class HealthCheckEndpointExtensions
     {
         ArgumentNullException.ThrowIfNull(endpoints);
 
-        endpoints
-            .MapHealthChecks(LumiaHealthCheckPaths.Live, new HealthCheckOptions
-            {
-                // Nenhuma check é executada: responde 200 enquanto o processo atender requisições.
-                Predicate = _ => false
-            })
-            .AllowAnonymous();
+        endpoints.MapHealthChecks(LumiaHealthCheckPaths.Live, new HealthCheckOptions
+        {
+            Predicate = _ => false
+        }).AllowAnonymous();
 
-        endpoints
-            .MapHealthChecks(LumiaHealthCheckPaths.Ready, new HealthCheckOptions
-            {
-                Predicate = registration => registration.Tags.Contains(LumiaHealthCheckTags.Ready)
-            })
-            .AllowAnonymous();
+        endpoints.MapHealthChecks(LumiaHealthCheckPaths.Ready, new HealthCheckOptions
+        {
+            Predicate = registration => registration.Tags.Contains(LumiaHealthCheckTags.Ready)
+        }).AllowAnonymous();
 
         return endpoints;
     }
