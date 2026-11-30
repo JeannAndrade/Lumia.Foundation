@@ -2,6 +2,7 @@ using LumiaFoundation.Logger.LoggerService;
 
 namespace LumiaFoundation.Logger.Test.LoggerService;
 
+[Collection("NLog configuration")]
 public class LoggerManagerTests
 {
     [Fact]

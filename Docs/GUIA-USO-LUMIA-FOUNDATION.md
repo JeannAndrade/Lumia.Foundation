@@ -453,6 +453,19 @@ builder.Services.ConfigureLoggerService();
 
 Injete `ILoggerManager` nos serviços. Prefira mensagens com placeholders nomeados e propriedades estruturadas, sem registrar senhas, tokens ou dados pessoais desnecessários.
 
+**Correlação e dono nos logs (`Lumia.Foundation.Logger` 0.6.0).** Para gravar o `TraceId` e o `OwnerId` em cada linha, declare a extensão no `nlog.config` e use os renderizadores `${lumia-traceid}` e `${lumia-ownerid}`:
+
+```xml
+<extensions>
+  <add assembly="LumiaFoundation.Logger" />
+</extensions>
+<!-- dentro do JsonLayout: -->
+<attribute name="traceId" layout="${lumia-traceid}" />
+<attribute name="ownerId" layout="${lumia-ownerid}" />
+```
+
+Os dois leem a `System.Diagnostics.Activity` corrente. O `TraceId` vem da própria `Activity`; o `OwnerId` vem da tag `lumia.owner_id` (constante `ActivityTagNames.OwnerId`), que o **host** grava na `Activity` da requisição depois da autenticação, e só é aceito se for um `Guid` (qualquer outro valor vira vazio). Sem `Activity`, os campos saem vazios. Sem a declaração `<extensions>`, o NLog não reconhece os nomes. O `ILoggerManager` não muda.
+
 > **Exemplo no Vault — onde o log vive (e onde não vive).** Pelo ADR 0024, a **Application não loga nem relança exceções**: não há `try/catch` só para registrar e propagar. O registro de falhas acontece nos *exception handlers* da Api, que são o ponto único de log de erros. Isso evita a mesma falha aparecer duplicada em cada camada.
 >
 > Configuração NLog usada pelo Vault (resumida): grava JSON estruturado, com rotação por tamanho (10 MB) e 30 arquivos de histórico:
