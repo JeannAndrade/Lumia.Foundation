@@ -10,9 +10,9 @@
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     <RepositoryType>git</RepositoryType>
     <PackageTags>DateTime Entity ValueObject</PackageTags>
-    <PackageReleaseNotes>**v0.14.0**: Adicionado ConfigurationHelper para leitura e validação de configurações obrigatórias.</PackageReleaseNotes>
+    <PackageReleaseNotes>**v0.15.0**: Adicionado GetOptional no ConfigurationHelper para leitura e validação de configurações opcionais.</PackageReleaseNotes>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
-    <PackageVersion>0.14.0</PackageVersion>
+    <PackageVersion>0.15.0</PackageVersion>
     <Authors>Jeann Andrade</Authors>
     <Company>Lumia Tech</Company>
     <Product>Lumia.Foundation.Core</Product>
