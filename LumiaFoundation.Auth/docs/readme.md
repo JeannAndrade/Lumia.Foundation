@@ -4,7 +4,7 @@ Biblioteca com classes utilitárias para autenticação em aplicações ASP.NET 
 
 ## Requisitos
 
-- **.NET 10.0** (TargetFramework do pacote)
+- **.NET 11.0** (TargetFramework do pacote)
 - ASP.NET Core Identity
 - Entity Framework Core 10
 - MariaDB, MySQL ou PostgreSQL (ou qualquer provider compatível com EF Core)
@@ -16,10 +16,6 @@ dotnet add package Lumia.Foundation.Auth
 ```
 
 O pacote depende de `Lumia.Foundation.Logger`.
-
-## Histórico de versões
-
-* 0.3.1 - Atualizadas as dependências do ASP.NET Core Identity, autenticação JWT, Entity Framework Core e ferramentas do EF Core para 10.0.15.
 
 ---
 
@@ -327,6 +323,14 @@ app.Run();
 ---
 
 ## Histórico de versões
+
+### 0.3.2
+
+- Atualizado o TargetFramework para .NET 11.
+
+### 0.3.1
+
+- Atualizadas as dependências do ASP.NET Core Identity, autenticação JWT, Entity Framework Core e ferramentas do EF Core para 10.0.15.
 
 ### 0.3.0
 

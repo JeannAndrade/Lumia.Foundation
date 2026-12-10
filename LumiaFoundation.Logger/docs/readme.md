@@ -4,6 +4,7 @@ Biblioteca com interface para logging, baseada em NLog.
 
 ## Histórico de versões
 
+* 0.6.1 - Atualizado o TargetFramework para .NET 11.
 * 0.6.0 - Adicionados os renderizadores `${lumia-traceid}` e `${lumia-ownerid}` para correlação e identificação do dono do recurso.
 * 0.5.1 - Atualizada a dependência `NLog.Extensions.Logging` para 6.3.0.
 

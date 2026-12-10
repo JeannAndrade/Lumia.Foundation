@@ -43,3 +43,9 @@ builder.Services.ConfigureOpenApi(title: "Orders API", version: "v1");
 var app = builder.Build();
 app.MapOpenApiDevTools();
 ```
+
+## Histórico de versões
+
+### 0.33.1
+
+- Atualizado o TargetFramework para .NET 11.

@@ -42,6 +42,10 @@ var content = error.ToString();
 
 ## Histórico de versões
 
+### 0.2.1
+
+- Atualizado o TargetFramework para .NET 11.
+
 ### 0.2.0
 
 - Adicionado o contrato `PagedResponse<T>` para respostas paginadas.

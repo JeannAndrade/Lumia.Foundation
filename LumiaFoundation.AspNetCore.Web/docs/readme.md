@@ -26,3 +26,9 @@ builder.Services.AddApiRegistrationService();
 ```cshtml
 <lumia-pagination page="1" total-pages="10" />
 ```
+
+## Histórico de versões
+
+### 0.33.1
+
+- Atualizado o TargetFramework para .NET 11.

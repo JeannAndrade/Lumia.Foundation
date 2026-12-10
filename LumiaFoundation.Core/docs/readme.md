@@ -35,6 +35,7 @@ dotnet add package Lumia.Foundation.Core
 
 ## Histórico de versões
 
+* 0.15.1 - Atualizado o TargetFramework para .NET 11.
 * 0.15.0 - Adicionado getOptional a `ConfigurationHelper` para leitura e validação de configurações opcionais.
 * 0.14.0 - Adicionado `ConfigurationHelper` para leitura e validação de configurações obrigatórias.
 * 0.13.1 - Atualizadas as dependências de desenvolvimento e testes.

@@ -277,6 +277,10 @@ return Ok(pagina.Map(MeuDto.FromApplication).ToPagedResponse());
 
 ## Histórico de versões
 
+### 0.33.1
+
+* Atualizado o TargetFramework para .NET 11.
+
 ### 0.31.0
 
 * Adicionada o método de extensão AddExceptionHandlers que registra, neste ordem, as classes de tratamento de exeções DomainExceptionHandler e UnhandledExceptionHandler

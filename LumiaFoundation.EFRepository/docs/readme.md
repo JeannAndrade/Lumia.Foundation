@@ -171,6 +171,10 @@ A check chama `Database.CanConnectAsync`, usa o nome `banco-de-dados` e um timeo
 
 ## Histórico de versões
 
+### 0.15.2
+
+- Atualizado o TargetFramework para .NET 11.
+
 ### 0.15.1
 
 Atualização de dependências LumiaFoundation.Core
