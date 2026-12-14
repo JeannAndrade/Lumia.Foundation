@@ -11,4 +11,8 @@ public class BaseRepositoryManager(RepositoryContext repositoryContext) : IBaseR
 
     public async Task SaveAsync(CancellationToken cancellationToken) =>
         await _repositoryContext.SaveChangesAsync(cancellationToken);
+
+    public async Task SaveAsync() =>
+        await _repositoryContext.SaveChangesAsync();
+
 }

@@ -171,6 +171,10 @@ A check chama `Database.CanConnectAsync`, usa o nome `banco-de-dados` e um timeo
 
 ## Histórico de versões
 
+### 0.16.0
+
+- Adicionada a sobrecarga `SaveAsync()` sem parâmetro em `IBaseRepositoryManager` e `BaseRepositoryManager`, permitindo persistir alterações sem informar um `CancellationToken`.
+
 ### 0.15.2
 
 - Atualizado o TargetFramework para .NET 11.

@@ -25,7 +25,7 @@ Vocabulário do domínio do Vault usado nos exemplos:
 
 ## Pré-requisitos
 
-- .NET 10.0 e SDK compatível com o `global.json` da solução.
+- .NET 11.0 e SDK compatível com o `global.json` da solução.
 - Conhecimentos básicos de C#, ASP.NET Core, injeção de dependência e Entity Framework Core.
 - MySQL, MariaDB ou PostgreSQL quando o projeto usar persistência ou autenticação baseada em Identity.
 
@@ -49,8 +49,8 @@ Os pacotes podem ser instalados isoladamente. Uma API normalmente começa com `C
 >
 > | Projeto | Pacotes Lumia | Observação |
 > | --- | --- | --- |
-> | `Application` | `Lumia.Foundation.Core` 0.13.1 | Nenhum pacote de EF Core, ASP.NET Core ou logger |
-> | `Persistence` | `Lumia.Foundation.EFRepository` 0.14.1, `Lumia.Foundation.Auth` 0.3.1 | Mais `Microsoft.EntityFrameworkCore.Design` com `PrivateAssets=all` |
+> | `Application` | `Lumia.Foundation.Core` 0.15.1 | Nenhum pacote de EF Core, ASP.NET Core ou logger |
+> | `Persistence` | `Lumia.Foundation.EFRepository` 0.16.0, `Lumia.Foundation.Auth` 0.3.2 | Mais `Microsoft.EntityFrameworkCore.Design` com `PrivateAssets=all` |
 >
 > `Application.csproj` referencia só `Domain`; `Persistence.csproj` referencia `Application` e `Domain`. Isso torna impossível, por construção, a Application depender de infraestrutura.
 
