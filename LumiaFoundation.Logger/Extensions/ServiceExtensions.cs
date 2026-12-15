@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using LumiaFoundation.Logger.Contracts;
 using LumiaFoundation.Logger.LoggerService;
 using Microsoft.Extensions.DependencyInjection;

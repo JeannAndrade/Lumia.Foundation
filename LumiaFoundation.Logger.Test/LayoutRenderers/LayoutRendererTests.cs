@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using LumiaFoundation.Logger;
 using LumiaFoundation.Logger.LayoutRenderers;
 using NLog;
 

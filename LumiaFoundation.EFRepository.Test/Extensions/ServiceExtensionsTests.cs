@@ -1,8 +1,6 @@
 using LumiaFoundation.EFRepository.Extensions;
-using LumiaFoundation.EFRepository.Repository;
 using LumiaFoundation.EFRepository.Utils;
 using LumiaFoundation.EFRepository.Test.Repository;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LumiaFoundation.EFRepository.Test.Extensions;

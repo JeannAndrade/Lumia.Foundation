@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using LumiaFoundation.Http.Client.Authentication;
 using LumiaFoundation.Http.Client.Exceptions;
 using LumiaFoundation.Http.Client.Test.TestDoubles;

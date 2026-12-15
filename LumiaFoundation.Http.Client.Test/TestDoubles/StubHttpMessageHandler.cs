@@ -1,6 +1,3 @@
-using System.Net;
-using System.Net.Http;
-
 namespace LumiaFoundation.Http.Client.Test.TestDoubles;
 
 internal sealed class StubHttpMessageHandler(Func<HttpRequestMessage, CancellationToken, HttpResponseMessage> responseFactory) : HttpMessageHandler

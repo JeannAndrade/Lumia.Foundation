@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Text.Json;
-using LumiaFoundation.Logger;
 using LumiaFoundation.Logger.LoggerService;
 using NLog;
 using NLog.Targets;
