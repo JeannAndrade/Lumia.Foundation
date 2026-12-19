@@ -10,9 +10,9 @@
     <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
     <RepositoryType>git</RepositoryType>
     <PackageTags>DateTime Entity ValueObject</PackageTags>
-    <PackageReleaseNotes>v0.16.0 - Adicionado TextoHelper para normalização de texto sem acentos.</PackageReleaseNotes>
+    <PackageReleaseNotes>v0.17.0 - Adicionado ExtrairHashtags ao TextoHelper para extração de hashtags.</PackageReleaseNotes>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
-    <PackageVersion>0.16.0</PackageVersion>
+    <PackageVersion>0.17.0</PackageVersion>
     <Authors>Jeann Andrade</Authors>
     <Company>Lumia Tech</Company>
     <Product>Lumia.Foundation.Core</Product>
