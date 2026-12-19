@@ -16,6 +16,7 @@ dotnet add package Lumia.Foundation.Core
 * `UtcDateTimeProvider`: implementação baseada em `DateTime.UtcNow`.
 * `EnumExtensions.GetDescription()`: retorna o valor de `DescriptionAttribute` de um enum, quando existir.
 * `ParseHelper.ToIntOrDefault()`: converte uma string para `int` e retorna um valor padrão quando a conversão falha.
+* `TextoHelper.Normalizar()`: remove acentos e converte texto para maiúsculas.
 * `ConfigurationHelper.GetRequired()`: obtém uma configuração obrigatória e lança uma exceção quando ela não está definida.
 * `ConfigurationHelper.GetOptional`: obtém uma configuração opcional e devolve `string.Empty` caso não esteja definida.
 * `DomainBaseException`: classe base para exceções específicas do domínio, sem dependência de HTTP.
@@ -31,10 +32,12 @@ dotnet add package Lumia.Foundation.Core
 * Adicionado `CommandValidator` para validação de comandos usando DataAnnotations.
 * Removida a dependência de conceitos HTTP das exceções de domínio.
 * Adicionada a classe utilitária `ParseHelper` para conversão segura de valores string para inteiros.
+* Adicionado `TextoHelper` para normalização de texto sem acentos.
 * Adicionado `ConfigurationHelper` para centralizar a leitura e validação de configurações obrigatórias.
 
 ## Histórico de versões
 
+* 0.16.0 - Adicionado `TextoHelper` para normalização de texto sem acentos.
 * 0.15.1 - Atualizado o TargetFramework para .NET 11.
 * 0.15.0 - Adicionado getOptional a `ConfigurationHelper` para leitura e validação de configurações opcionais.
 * 0.14.0 - Adicionado `ConfigurationHelper` para leitura e validação de configurações obrigatórias.
